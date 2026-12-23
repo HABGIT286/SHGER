@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101318">
+<title>البرمجة الخطية - QSB</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#0d1015;--panel:#151a22;--panel2:#1b222c;--text:#edf1f7;--muted:#9ba7b7;--line:#2b3543;--accent:#d7b66c;--accent2:#f1d99c;--good:#5bd4a0;--bad:#ff727d;--shadow:0 18px 55px #0005;--field:#10151c;--focus:#d7b66c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#26303c 0,transparent 38%),var(--bg);color:var(--text);font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;min-height:100vh;transition:.3s;background-attachment:fixed}
+body.light{--bg:#eef1f5;--panel:#fff;--panel2:#f5f7fa;--text:#202a37;--muted:#667487;--line:#dbe1e9;--field:#f8fafc;--shadow:0 15px 45px #35445b18;background:radial-gradient(ellipse at 15% 0%,#fff 0,transparent 42%),var(--bg)}
+body.silver{--accent:#c5d0df;--accent2:#f4f7fc;--focus:#b8c8dc}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1580px;margin:auto;padding:30px clamp(18px,3vw,48px) 65px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:5px 0 25px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#f0d99d,#a9823e);color:#17191d;box-shadow:0 8px 25px #c7a15a35}
+.logo svg{width:27px;height:27px}
+.brand h1{font-size:clamp(20px,3vw,29px);margin:0;font-weight:800;letter-spacing:-.5px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.head-actions{display:flex;gap:9px}
+.icon-btn{width:43px;height:43px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.icon-btn svg,.btn svg{width:18px;height:18px}
+.hero{border:1px solid #c9a35b35;background:linear-gradient(120deg,#c7a15a12,#ffffff02 60%),var(--panel);border-radius:28px;padding:clamp(28px,4vw,48px);margin-bottom:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #c7a15a20;border-radius:50%;left:-65px;top:-75px;box-shadow:0 0 0 28px #c7a15a08,0 0 0 58px #c7a15a05;pointer-events:none}
+.hero small{color:var(--accent);font-weight:700;letter-spacing:1px}
+.hero h2{font-size:clamp(21px,3.3vw,31px);margin:8px 0}
+.hero p{margin:0;color:var(--muted);max-width:1050px;line-height:2;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,38px);box-shadow:var(--shadow);min-width:0;max-width:100%}
+.card.full{grid-column:auto}
+.card-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.card-title .mini{width:38px;height:38px;border-radius:12px;background:#c7a15a17;color:var(--accent);display:grid;place-items:center}
+.card-title svg{width:19px;height:19px}
+.card-title h3{margin:0;font-size:17px}
+.card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px;font-weight:600}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:12px;padding:12px 13px;outline:none;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 15%,transparent)}
+textarea{resize:vertical;min-height:180px;line-height:2;font-size:15px}
+.field{margin-bottom:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 16px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;transition:transform .18s,border .18s,background .18s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,#e2c781,#b18a4c);color:#17191d;border:0}
+.btn.danger{color:var(--bad)}
+.btn.small{padding:8px 11px;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.req-list{display:grid;gap:10px}
+.req-item{display:flex;gap:9px;align-items:center}
+.req-item input{flex:1}
+.req-item .remove{flex:0 0 40px}
+.objective{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.variable-row{display:grid;grid-template-columns:75px 1fr;gap:10px;align-items:center}
+.variable-name{font-family:'Amiri',serif;font-size:23px;color:var(--accent);text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.constraint{border:1px solid var(--line);background:var(--panel2);padding:14px;border-radius:16px;margin-bottom:12px}
+.constraint-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.constraint-head strong{color:var(--accent);font-size:14px}
+.constraint-fields{display:grid;grid-template-columns:1fr 90px 110px;gap:10px}
+.coeffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.coeff label{font-family:'Amiri',serif;font-size:16px;color:var(--text)}
+.preview{font-family:'Amiri','Cairo',serif;font-size:clamp(23px,2.5vw,34px);line-height:2.15;direction:ltr;text-align:left;background:var(--field);border:1px dashed var(--line);border-radius:20px;padding:25px 30px;overflow-wrap:anywhere}
+.preview .muted{color:var(--muted);font-size:17px}
+.preview .eq{color:var(--accent2)}.preview .number{color:#55c8f2;font-weight:700}.preview .var{color:#c9a5ff;font-weight:700}.preview .rel{color:#ffad70;font-weight:800}.question-display{font-size:clamp(16px,1.6vw,20px);line-height:2.15;white-space:pre-wrap;color:var(--text);background:linear-gradient(130deg,#c7a15a0b,#53bce80b),var(--field);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);}.question-display .qnum{color:#56c9f2;font-weight:800}.question-display .qvar{color:#c9a5ff;font-weight:800}.section-flow{display:grid;gap:24px}.step-label{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:13px;font-weight:800;margin-bottom:16px}.step-label span{width:30px;height:30px;border:1px solid #c7a15a55;border-radius:10px;display:grid;place-items:center}
+body.light .preview .eq{color:#9b7130}
+.preview-line{margin:3px 0}
+.test-grid{display:grid;gap:14px}
+.answer-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.answer-line label{margin:0;min-width:60px;font-family:'Amiri',serif;font-size:20px;color:var(--accent)}
+.answer-line input{max-width:160px}
+.feedback{display:none;margin-top:16px;border-radius:15px;padding:15px 17px;line-height:1.9;border:1px solid}
+.feedback.show{display:block;animation:rise .3s ease}
+.feedback.success{border-color:#5bd4a055;background:#5bd4a012;color:var(--good)}
+.feedback.error{border-color:#ff727d55;background:#ff727d12;color:var(--bad)}
+.feedback.info{border-color:#d7b66c55;background:#d7b66c12;color:var(--accent)}
+.tag{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--muted)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 4px 0;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.telegram{color:#7db9e8}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px 18px;border-radius:14px;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.wrap{padding:15px 12px 35px}.hero{padding:21px}.card{padding:18px}.constraint-fields{grid-template-columns:1fr 82px 95px}.brand p{font-size:11px}}
+@media(max-width:440px){header{align-items:flex-start}.logo{width:45px;height:45px}.head-actions .icon-btn{width:39px;height:39px}.row3{grid-template-columns:1fr 1fr}.constraint-fields{grid-template-columns:1fr 80px}.constraint-fields .rhs{grid-column:1/-1}.objective{grid-template-columns:1fr}.answer-line input{max-width:120px}}
+/* keep the app-like interface free of browser selection highlights */
+body,button,.logo,.mini,.variable-name{user-select:none;-webkit-user-select:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5h16v14z"/><path d="M8 15l3-6 5 6M9 13h6"/></svg></div>
+  <div><h1>البرمجة الخطية <span style="color:var(--accent)">- QSB</span></h1><p>مختبر صياغة المسائل ومراجعة الحل · Linear Programming</p></div>
+ </div>
+ <div class="head-actions">
+  <button class="icon-btn" id="themeBtn" title="تبديل الثيم" aria-label="تبديل الثيم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></button>
+  <button class="icon-btn" id="silverBtn" title="ثيم فضي" aria-label="ثيم فضي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg></button>
+ </div>
+</header>
+<section class="hero">
+ <small>QSB STUDIO · FORMULATION & CHECK</small>
+ <h2>اكتب المسألة، صغ النموذج، واختبر إجابتك</h2>
+ <p>حرّر نص السؤال وأضف المتطلبات، حدّد نوع دالة الهدف وعدد القيود والمتغيرات. ستتكوّن الصيغة تلقائيًا، ثم يمكنك إدخال صياغتك النهائية والضغط على «اختبار» لمراجعة كل جزء.</p>
+</section>
+<div class="section-flow"><section class="card"><div class="card-title"><div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>معاينة السؤال</h3><p>عرض منسق للسؤال والمعطيات، يتحدث فورًا أثناء الكتابة</p></div></div><div id="questionPreview" class="question-display"></div></section><div class="grid">
+<section class="card">
+ <div class="card-title"><div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>نص السؤال</h3><p>اكتب السؤال كما يظهر للطالب</p></div></div>
+ <div class="field"><label for="question">السؤال / المعطيات</label><textarea id="question">س/
+شركة بغداد تنتج منتجين للأثاث، يتطلب كل منتج خشبًا وأيديًا عاملة.
+
+المنتج الأول: 6 وحدات خشب / 4 وحدات أيدي عاملة
+تكلفة المنتج الأول 150 دينار.
+
+المنتج الثاني: 5 وحدات خشب / 3 وحدات أيدي عاملة
+تكلفة المنتج الثاني 120 دينار.
+
+المواد المتاحة: 90 وحدة خشب / 60 وحدة أيدي عاملة.</textarea></div>
+ <div class="field"><label>متطلبات إضافية للسؤال</label><div id="requirements" class="req-list"></div><div class="actions"><button class="btn small" id="addReq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> إضافة متطلب</button></div></div>
+</section>
+<section class="card">
+ <div class="card-title"><div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg></div><div><h3>إعداد النموذج</h3><p>تحكم بنوع الهدف وعدد المتغيرات والقيود</p></div></div>
+ <div class="row2">
+  <div class="field"><label for="goal">نوع دالة الهدف</label><select id="goal"><option value="MIN">MIN · أقل تكلفة / قيمة</option><option value="MAX">MAX · أكبر ربح / قيمة</option></select></div>
+  <div class="field"><label for="vars">عدد المتغيرات</label><select id="vars"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+ </div>
+ <div class="row2">
+  <div class="field"><label for="count">عدد القيود</label><select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+  <div class="field"><label for="sign">إشارة المتغيرات</label><select id="sign"><option value="ge">أكبر من أو يساوي صفر (X ≥ 0)</option><option value="le">أصغر من أو يساوي صفر (X ≤ 0)</option><option value="free">متغيرات حرة</option></select></div>
+ </div>
+ <div class="field"><label>دالة الهدف — اكتب المعاملات فقط، وسيُضاف X تلقائيًا</label><div id="objectiveInputs" class="objective"></div><p style="color:var(--muted);font-size:12px;margin-top:10px">مثال: تكتب 150 في خانة X₁ و120 في خانة X₂، فتظهر 150X₁ + 120X₂. دالة الهدف لا تحتوي على إشارات القيود.</p></div>
+ <div class="field"><label>القيود (اكتب اسم القيد ومعاملات المتغيرات)</label><div id="constraintInputs"></div></div>
+ <div class="actions"><button class="btn primary" id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0112-2L20 12M4 12l2.5 5a7 7 0 0012-2"/></svg> تحديث الصيغة</button><button class="btn" id="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg> تفريغ النموذج</button></div>
+</section>
+<section class="card full">
+ <div class="card-title"><div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg></div><div><h3>الصيغة الرياضية الناتجة</h3><p>تتحدث مباشرة حسب الأرقام والإشارات التي تختارها</p></div></div>
+ <div id="formula" class="preview"><span class="muted">أدخل معاملات الهدف والقيود لتظهر الصيغة هنا.</span></div>
+</section>
+<section class="card full">
+ <div class="card-title"><div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg></div><div><h3>اختبار الصياغة</h3><p>اكتب صياغتك النهائية في الحقول، ثم اختبرها مع النموذج الذي أنشأته</p></div></div>
+ <div class="test-grid">
+  <div class="field"><label>دالة الهدف التي كتبتها</label><div class="row2"><select id="answerGoal"><option value="MIN">MIN (Z)</option><option value="MAX">MAX (Z)</option></select><input id="answerObj" placeholder="مثال: 150X1 + 120X2"></div></div>
+  <div class="field"><label>القيود التي كتبتها (كل قيد بسطر)</label><textarea id="answerConstraints" placeholder="مثال: 6X1 + 5X2 ≥ 90&#10;4X1 + 3X2 ≥ 60"></textarea></div>
+  <div class="field"><label>شرط المتغيرات</label><select id="answerSign"><option value="ge">أكبر من أو يساوي صفر (X₁, X₂ ≥ 0)</option><option value="le">أصغر من أو يساوي صفر (X₁, X₂ ≤ 0)</option><option value="free">المتغيرات حرة</option></select></div>
+  <div class="actions"><button class="btn primary" id="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg> اختبار الإجابة</button><button class="btn" id="fillAnswer">نقل الصيغة إلى حقول الاختبار</button></div>
+  <div id="feedback" class="feedback"></div>
+ </div>
+</section>
+</div></div>
+<footer><span>البرمجة الخطية - QSB <span class="tag">صياغة ومراجعة</span></span><a class="telegram" href="https://t.me/ONX44" target="_blank" rel="noopener">حساب تلگرام · @ONX44 ↗</a></footer>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let reqCount=0;
+function renderQuestion(){
+ let raw=$('question').value;
+ // Color numeric quantities and variable names while preserving line breaks.
+ let safe=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ safe=safe.replace(/(\d+(?:\.\d+)?)/g,'<span class="qnum">$1</span>').replace(/(X[₁₂₃₄₅₆]|X\d+)/g,'<span class="qvar">$1</span>');
+ let req=[...$('requirements').querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean);
+ $('questionPreview').innerHTML=safe+(req.length?'\n\n<strong style="color:var(--accent)">متطلبات إضافية:</strong>\n'+req.map((x,i)=>`${i+1}. ${x.replace(/(\d+(?:\.\d+)?)/g,'<span class="qnum">$1</span>')}`).join('\n'):'');
+}
+function vars(){return +$('vars').value}
+function names(){return Array.from({length:vars()},(_,i)=>'X'+(i+1))}
+function num(v){return String(v??'').trim()}
+function addRequirement(value=''){
+ const box=document.createElement('div');box.className='req-item';
+ const input=document.createElement('input');input.placeholder='اكتب متطلبًا أو شرطًا إضافيًا';input.value=value;input.oninput=renderQuestion;
+ const remove=document.createElement('button');remove.className='icon-btn remove';remove.type='button';remove.title='حذف المتطلب';remove.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>';remove.onclick=()=>box.remove();
+ box.append(input,remove);$('requirements').append(box);reqCount++;renderQuestion();
+}
+function buildObjective(){
+ $('objectiveInputs').innerHTML='';
+ names().forEach((n,i)=>{let d=document.createElement('div');d.className='variable-row';d.innerHTML=`<div class="variable-name">${n.replace('X','X₍')+'₎'}</div><input inputmode="decimal" type="number" step="any" class="objcoef" data-i="${i}" placeholder="اكتب الرقم فقط" aria-label="معامل ${n}">`;$('objectiveInputs').append(d)});
+}
+function buildConstraints(){
+ $('constraintInputs').innerHTML='';
+ for(let r=0;r<+$('count').value;r++){
+  const c=document.createElement('div');c.className='constraint';c.dataset.r=r;
+  c.innerHTML=`<div class="constraint-head"><strong>القيد ${r+1}</strong><button type="button" class="btn small danger removeConstraint">حذف القيد</button></div><div class="field"><label>اسم القيد / المورد</label><input class="cname" placeholder="مثال: الخشب أو ساعات العمل" value="${r===0?'الخشب':r===1?'الأيدي العاملة':''}"></div><div class="coeffs">${names().map((n,i)=>`<div class="coeff"><label>معامل ${n}</label><input class="cc" data-i="${i}" type="number" step="any" inputmode="decimal" placeholder="رقم"></div>`).join('')}</div><div class="constraint-fields" style="margin-top:12px"><div><label>الإشارة</label><select class="rel"><option value="≤">أصغر من أو يساوي (≤)</option><option value="≥">أكبر من أو يساوي (≥)</option><option value="=">يساوي (=)</option></select></div><div class="rhs"><label>القيمة</label><input class="rhsval" type="number" step="any" inputmode="decimal" placeholder="قيمة"></div><div style="grid-column:1/-1"><label>وصف مختصر (اختياري)</label><input class="cdesc" placeholder="مثال: الموارد المتاحة"></div></div>`;
+  c.querySelector('.removeConstraint').onclick=()=>{c.remove();renumber();renderFormula()};
+  $('constraintInputs').append(c);
+ }
+}
+function renumber(){[...$('constraintInputs').children].forEach((c,i)=>c.querySelector('strong').textContent='القيد '+(i+1))}
+function term(coef,n,first){if(coef==='')return '';let x=Number(coef);let sign=x<0?' − ':' + ';let abs=Math.abs(x);return (first?(x<0?'−':''):sign)+(abs===1?'':abs)+n}
+function objectiveText(){
+ let out='';document.querySelectorAll('.objcoef').forEach((e,i)=>{let v=num(e.value);if(v==='')return;out+=term(v,names()[i],out==='')});
+ return out||'<span class="muted">اكتب معاملات دالة الهدف أعلاه</span>';
+}
+function constraintsData(){return [...$('constraintInputs').children].map(c=>({name:c.querySelector('.cname').value,coefs:[...c.querySelectorAll('.cc')].map(e=>num(e.value)),rel:c.querySelector('.rel').value,rhs:num(c.querySelector('.rhsval').value),desc:c.querySelector('.cdesc').value}))}
+function constraintText(c){
+ let s='';c.coefs.forEach((v,i)=>{if(v!=='')s+=term(v,names()[i],s==='')});
+ let rel=$('goal').value==='MIN'?'≥':$('goal').value==='MAX'?'≤':c.rel;
+ return (s||'…')+' '+rel+' '+(c.rhs||'…');
+}
+function renderFormula(){
+ let html=`<div class="preview-line"><span class="eq">${$('goal').value} (Z)</span> = ${objectiveText()}</div>`;
+ constraintsData().forEach((c,i)=>html+=`<div class="preview-line"><span class="muted">${c.name||'القيد '+(i+1)}:</span> ${constraintText(c)}</div>`);
+ let sign=$('goal').value==='MAX'?'≥ 0':$('goal').value==='MIN'?'≤ 0':$('sign').value==='ge'?'≥ 0':$('sign').value==='le'?'≤ 0':'حرة';
+ html+=`<div class="preview-line"><span class="eq">${names().join(', ').replace(/X(\d+)/g,'X₍$1₎')}</span> ${sign}</div>`;
+ $('formula').innerHTML=html;
+}
+function rebuild(){buildObjective();buildConstraints();renderFormula()}
+$('vars').onchange=rebuild;$('count').onchange=()=>{buildConstraints();renderFormula()};
+$('goal').onchange=()=>{ $('sign').value=$('goal').value==='MAX'?'ge':'le';[...$('constraintInputs').querySelectorAll('.rel')].forEach(r=>r.value=$('goal').value==='MIN'?'≥':'≤');renderFormula()};$('sign').onchange=renderFormula;
+$('objectiveInputs').addEventListener('input',renderFormula);$('question').addEventListener('input',renderQuestion);
+$('constraintInputs').addEventListener('input',renderFormula);
+$('addReq').onclick=()=>addRequirement();
+$('refresh').onclick=()=>{renderFormula();toast('تم تحديث الصيغة الرياضية')};
+$('clear').onclick=()=>{document.querySelectorAll('.objcoef,.cc,.rhsval,.cdesc').forEach(e=>e.value='');$('goal').value='MIN';$('sign').value='ge';renderFormula();toast('تم تفريغ المعاملات والقيم')};
+function normalize(s){return String(s).toUpperCase().replaceAll('₁','1').replaceAll('₍','').replaceAll('₎','').replaceAll('X₁','X1').replaceAll('X₂','X2').replaceAll('X₃','X3').replaceAll('X₄','X4').replaceAll('X₅','X5').replaceAll('X₆','X6').replace(/\s+/g,'').replace(/[﹤＜]/g,'<').replace(/[﹥＞]/g,'>').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/−/g,'-')}
+function parseObjective(s){
+ s=String(s).replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+ s=normalize(s)
+   .replace(/^(MIN|MAX)\(?Z\)?=?/,'')
+   .replace(/^Z=?/,'')
+   .replace(/[()]/g,'');
+ const out={};
+ const matches=s.match(/[+-]?\d*\.?\d*X\d+/g)||[];
+ matches.forEach(t=>{
+  const m=t.match(/^([+-]?\d*\.?\d*)X(\d+)$/);
+  if(!m)return;
+  let coef=m[1];
+  out[+m[2]]=coef===''||coef==='+'?1:coef==='-'?-1:Number(coef);
+ });
+ return out;
+}
+function parseConstraintLine(line){
+ line=String(line).replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/^[^0-9X]*[:：]\s*/i,'');
+ let s=normalize(line),m=s.match(/^(.*?)(<=|>=|=)([-+]?\d*\.?\d+)$/);if(!m)return null;
+ let lhs=m[1],out={};(lhs.match(/[+-]?\d*\.?\d*X\d+/g)||[]).forEach(t=>{let z=t.match(/^([+-]?\d*\.?\d*)X(\d+)$/);if(z)out[+z[2]]=z[1]===''||z[1]==='+'?1:z[1]==='-'?-1:Number(z[1])});
+ return {coefs:out,rel:m[2],rhs:Number(m[3])};
+}
+function close(a,b){return Math.abs(Number(a)-Number(b))<1e-8}
+$('test').onclick=()=>{
+ const errors=[];
+ if($('answerGoal').value!==$('goal').value)errors.push('نوع دالة الهدف غير مطابق للاختيار.');
+ const userObj=parseObjective($('answerObj').value),target={};document.querySelectorAll('.objcoef').forEach((e,i)=>{if(e.value!=='')target[i+1]=Number(e.value)});
+ if(!Object.keys(target).length)errors.push('اكتب دالة الهدف في حقل الإجابة، مثل: 150X1 + 120X2.');
+ names().forEach((n,i)=>{if(!close(userObj[i+1]||0,target[i+1]||0))errors.push(`معامل ${n} في دالة الهدف غير صحيح.`)});
+ const lines=$('answerConstraints').value.split(/\n/).map(x=>x.trim()).filter(Boolean),data=constraintsData();
+ if(lines.length!==data.length)errors.push(`عدد القيود في إجابتك (${lines.length}) لا يطابق عدد القيود المطلوب (${data.length}).`);
+ lines.forEach((line,i)=>{
+  let p=parseConstraintLine(line),t=data[i];if(!p){errors.push(`تعذر قراءة القيد ${i+1}. اكتب المعادلة بصيغة واضحة مثل: 6X1 + 5X2 ≥ 90.`);return}
+  t.coefs.forEach((v,j)=>{if(!close(p.coefs[j+1]||0,v||0))errors.push(`معامل ${names()[j]} في القيد ${i+1} غير صحيح.`)});
+  const expectedRel=$('goal').value==='MIN'?'>=':'<=';if(p.rel!==expectedRel)errors.push(`إشارة القيد ${i+1} يجب أن تكون ${$('goal').value==='MIN'?'أكبر من أو يساوي (≥)':'أصغر من أو يساوي (≤)'} حسب نوع دالة الهدف.`);
+  if(!close(p.rhs,t.rhs))errors.push(`قيمة الطرف الأيمن للقيد ${i+1} غير صحيحة.`);
+ });
+ const expectedSign=$('goal').value==='MAX'?'ge':'le';if($('answerSign').value!==expectedSign)errors.push($('goal').value==='MAX'?'في مسألة الربح MAX يجب أن يكون شرط المتغيرات X ≥ 0.':'في مسألة التكلفة MIN حسب القاعدة التي اخترتها يجب أن يكون شرط المتغيرات X ≤ 0.');
+ const f=$('feedback');f.className='feedback show '+(errors.length?'error':'success');
+ f.innerHTML=errors.length?'<strong>توجد ملاحظات تحتاج إلى تصحيح:</strong><ul>'+errors.map(e=>'<li>'+e+'</li>').join('')+'</ul>':'<strong>إجابة صحيحة!</strong><br>صياغة دالة الهدف والقيود وشرط المتغيرات مطابقة للنموذج الذي أدخلته.';
+ f.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('fillAnswer').onclick=()=>{
+ $('answerGoal').value=$('goal').value;
+ $('answerObj').value=$('goal').value+'(Z) = '+objectiveText().replace(/<[^>]*>/g,'').replaceAll('…','0');
+ $('answerConstraints').value=constraintsData().map(c=>constraintText(c).replace(/<[^>]*>/g,'').replaceAll('…','0')).join('\n');
+ $('answerSign').value=$('sign').value;
+ toast('نُقلت الصيغة إلى حقول الاختبار');
+};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('light');document.body.classList.remove('silver');toast(document.body.classList.contains('light')?'تم تفعيل الثيم النهاري':'تم تفعيل الثيم الليلي')};
+$('silverBtn').onclick=()=>{document.body.classList.toggle('silver');document.body.classList.remove('light');toast(document.body.classList.contains('silver')?'تم تفعيل الثيم الفضي':'تم تفعيل الثيم الذهبي')};
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+// Browser-native selection/context highlights are minimized for a clean app feel.
+document.addEventListener('contextmenu',e=>{if(!['INPUT','TEXTAREA'].includes(e.target.tagName))e.preventDefault()});
+rebuild();addRequirement('حدد نوع دالة الهدف: أقل تكلفة أو أكبر ربح.');addRequirement('اكتب القيود بحسب الموارد المتاحة.');renderQuestion();
+</script>
+</body>
+</html>
